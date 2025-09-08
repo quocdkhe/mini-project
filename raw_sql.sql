@@ -74,13 +74,33 @@ CREATE TABLE IF NOT EXISTS slots (
     price INT
 );
 
-CREATE TABLE IF NOT EXISTS reviews (
+CREATE TABLE IF NOT EXISTS appointments (
+    id SERIAL PRIMARY KEY,
+    created_at TIMESTAMP DEFAULT NOW(),
+    updated_at TIMESTAMP DEFAULT NOW(),
+    slot_id INT NOT NULL REFERENCES slots (id) ON DELETE CASCADE,
+    patient_id INT NOT NULL REFERENCES patients (id) ON DELETE CASCADE,
+    is_paid BOOLEAN NOT NULL,
+    status VARCHAR(20) NOT NULL CHECK (
+        status IN (
+            'pending',
+            'completed',
+            'cancelled'
+        )
+    ),
+    reason_for_visiting VARCHAR(255) NOT NULL,
+    medical_record_file VARCHAR(255)
+);
+
+DROP TABLE IF EXISTS reviews CASCADE;
+
+CREATE TABLE reviews (
     id SERIAL PRIMARY KEY,
     created_at TIMESTAMP DEFAULT NOW(),
     updated_at TIMESTAMP DEFAULT NOW(),
     patient_id INT NOT NULL REFERENCES patients (id) ON DELETE CASCADE,
     doctor_id INT NOT NULL REFERENCES doctors (id) ON DELETE CASCADE,
-    appointment_id INT NOT NULL,
+    appointment_id INT NOT NULL REFERENCES appointments (id) ON DELETE CASCADE,
     comment VARCHAR(255) NOT NULL,
     date DATE NOT NULL
 );

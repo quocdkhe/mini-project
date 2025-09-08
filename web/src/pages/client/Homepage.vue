@@ -9,6 +9,7 @@ import { type Specification, type Clinic } from "@/types/index";
 import { handleException } from "@/utils/exception";
 import { ALL_CLINIC, ALL_SPEC } from "@/utils/urlPath";
 
+
 const toast = useToast();
 const router = useRouter();
 
@@ -73,7 +74,7 @@ v-container
     v-col.d-flex.justify-end(cols="6")
       v-btn(color="blue", :to="ALL_SPEC.path") Xem thêm
   v-slide-group.pa-4(show-arrows)
-    v-slide-group-item.ml-4(v-for="spec in specs", :key="spec.id")
+    v-slide-group-item(v-for="spec in specs", :key="spec.id")
       SimpleCard(:image="spec.image" :text="spec.name" :width="'250px'" :link="ALL_SPEC.path + '/' + spec.id")
         
   v-row.mt-3
@@ -82,7 +83,7 @@ v-container
     v-col.d-flex.justify-end(cols="6")
       v-btn(color="blue", :to="ALL_CLINIC.path") Xem thêm
   v-slide-group.pa-4(show-arrows)
-    v-slide-group-item.ml-4(v-for="clinic in clinics", :key="clinic.id")
+    v-slide-group-item(v-for="clinic in clinics", :key="clinic.id")
       SimpleCard(:image="clinic.image", :text="clinic.name", width="300px" :link="ALL_CLINIC.path + '/' + clinic.id")
         
         
@@ -92,7 +93,7 @@ div.doctors-section.mb-5
       v-col
         h2.pl-2 Bác sĩ nổi bật
     v-slide-group.pa-4(show-arrows)
-      v-slide-group-item.ml-4(v-for="doctor in doctors", :key="doctor.id")
+      v-slide-group-item(v-for="doctor in doctors", :key="doctor.id")
         DoctorCard(:image="doctor.avatar", :name="doctor.name", :bookings="doctor.total_bookings").
 </template>
 

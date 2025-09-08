@@ -85,7 +85,7 @@ v-app
             alt="App Store"
             max-width="150"
           )
-      v-row.mt-4.py-3.h-100(justify="left")
+      v-row.mt-4.py-3.h-100.justify-left
         v-col.white--text(cols="12") © 2025 Doctors Care
 </template>
 
