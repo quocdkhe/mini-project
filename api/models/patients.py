@@ -22,6 +22,7 @@ class Patients(MyBaseModel):
         #Save user first
         user = patient.user
         user_id = Users.create_user(user)
+        print("Current user: ", user)
         # save patient
         patient_dict = patient.dict()
         del patient_dict["user"]

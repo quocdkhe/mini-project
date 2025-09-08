@@ -7,6 +7,7 @@ from utils.exception import UserAlreadyExistsException
 from utils.helpers import hash_password
 from datetime import datetime
 from utils.exception import NotFoundException
+
 class Users(MyBaseModel): 
     name = p.CharField(max_length=50, null=False)
     phone = p.CharField(max_length=50, null=False)

@@ -1,6 +1,7 @@
 from utils.security import role_required
 from fastapi import APIRouter, Depends
 from schemas.patients import PatientSchema
+from schemas.users import UserSchema
 from models.patients import Patients
 
 router = APIRouter()
