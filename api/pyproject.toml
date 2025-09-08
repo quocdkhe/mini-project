@@ -1,0 +1,22 @@
+[tool.poetry]
+name = "api"
+version = "0.1.0"
+description = ""
+authors = ["quan"]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.103.0"
+uvicorn = "^0.17.6"
+peewee = "^3.14.10"
+psycopg2-binary = "^2.9.3"
+pyjwt = "^2.10.1"
+bcrypt = "^4.3.0"
+python-dotenv = "^1.1.0"
+boto3 = "^1.38.10"
+python-multipart = "^0.0.20"
+[tool.poetry.dev-dependencies]
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
