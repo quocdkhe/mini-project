@@ -1,6 +1,7 @@
 import peewee as p
 from .base import MyBaseModel
 from schemas.reviews import ReviewCreate
+from datetime import datetime
 
 
 class Reviews(MyBaseModel):
@@ -8,7 +9,7 @@ class Reviews(MyBaseModel):
     doctor_id = p.IntegerField(null=False)
     appointment_id = p.IntegerField(null=False)
     comment = p.CharField(max_length=255, null=False)
-    date = p.DateField(null=False)
+    date = p.DateField(default=datetime.now())
 
     @classmethod
     def create_new(cls, payload: ReviewCreate,  user_id: int):
