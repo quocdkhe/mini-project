@@ -1,7 +1,7 @@
 from pydantic import BaseModel
 from datetime import date
 from enum import Enum
-from .users import UserSchema
+from .users import UserSchema, UserUpdate
 
 
 class GenderEnum(str, Enum):
@@ -11,6 +11,11 @@ class GenderEnum(str, Enum):
 
 
 class PatientSchema(BaseModel):
-    user: UserSchema 
+    user: UserUpdate
+    date_of_birth: date
+    gender: GenderEnum
+
+class PatientRegister(BaseModel):
+    user: UserSchema
     date_of_birth: date
     gender: GenderEnum

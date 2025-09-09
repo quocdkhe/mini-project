@@ -1,6 +1,6 @@
 from utils.security import role_required
 from fastapi import APIRouter, Depends
-from schemas.patients import PatientSchema
+from schemas.patients import PatientSchema, PatientRegister
 from schemas.users import UserSchema
 from models.patients import Patients
 
@@ -8,7 +8,7 @@ router = APIRouter()
 
 
 @router.post("/register/", response_model=int)
-def register_as_a_new_patient(patient: PatientSchema):
+def register_as_a_new_patient(patient: PatientRegister):
     return Patients.create_patient(patient)
 
 @router.get("/patients/{id}")
