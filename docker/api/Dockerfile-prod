@@ -1,0 +1,32 @@
+# docker/api/Dockerfile-prod
+
+FROM python:3.11-slim
+
+# Install system deps
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential gcc libpq-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Poetry
+RUN pip install --upgrade pip && pip install poetry
+
+WORKDIR /app
+
+# Copy dependency files first for caching
+COPY api/pyproject.toml api/poetry.lock* ./
+
+# Disable virtualenvs, install deps only
+ENV POETRY_VIRTUALENVS_CREATE=false
+
+# Refresh lock file if out of sync, then install deps
+RUN poetry lock \
+    && poetry install --without dev --no-interaction --no-ansi --no-root
+
+# Copy application code
+COPY api/ .
+
+# Expose API port
+EXPOSE 8000
+
+# Run app
+CMD ["poetry", "run", "uvicorn", "main:router", "--host", "0.0.0.0", "--port", "8000"]

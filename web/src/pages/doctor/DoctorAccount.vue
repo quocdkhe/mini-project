@@ -53,7 +53,7 @@ onMounted(async () => {
   try {
     const [clinicResponse, specResponse, doctorResponse] = await Promise.all([
       api.get("/clinics"),
-      api.get("/specifications"),
+      api.get("/specifications/"),
       api.get("/doctors/me"),
     ]);
     clinics.value = clinicResponse.data;

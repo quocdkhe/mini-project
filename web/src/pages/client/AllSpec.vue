@@ -29,7 +29,7 @@ const items = [
 onMounted(async () => {
   try {
     isLoading.value = true;
-    const response = await api.get("/specifications");
+    const response = await api.get("/specifications/");
     specifications.value = response.data;
   } catch (error: any) {
     handleException(toast, error, router);

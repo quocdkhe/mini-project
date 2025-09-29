@@ -23,7 +23,7 @@ onMounted(async () => {
     isLoading.value = true;
     const [clinicResponse, specResponse, doctorResponse] = await Promise.all([
       api.get("/clinics"),
-      api.get("/specifications"),
+      api.get("/specifications/"),
       api.get("/doctors/top/"),
     ]);
 

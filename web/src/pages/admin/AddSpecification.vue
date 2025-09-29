@@ -51,7 +51,7 @@ const handleSubmit = async () => {
 
   try {
     isAdding.value = true;
-    await api.post("/specifications", payload, {
+    await api.post("/specifications/", payload, {
       headers: {
         "Content-Type": "multipart/form-data",
       },

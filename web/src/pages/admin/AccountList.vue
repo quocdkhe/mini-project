@@ -49,7 +49,7 @@ const deactivate = async (user: User) => {
 onMounted(async () => {
   try {
     state.isLoading = true;
-    const response = await api.get("/users");
+    const response = await api.get("/users/");
     state.users = response.data;
   } catch (error) {
     handleException(toast, error, router);

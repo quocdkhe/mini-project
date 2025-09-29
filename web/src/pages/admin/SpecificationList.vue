@@ -18,7 +18,7 @@ const state = reactive<State<Specification>>({
 onMounted(async () => {
   try {
     state.isLoading = true;
-    const response = await api.get("/specifications");
+    const response = await api.get("/specifications/");
     state.data = response.data;
   } catch (error: any) {
     handleException(toast, error, router);
