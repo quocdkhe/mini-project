@@ -12,28 +12,7 @@ services:
       dockerfile: docker/api/Dockerfile-prod
     ports:
       - "41025:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
-      - DATABASE_URL=postgresql://postgres:postgres@db:5432/postgres
-    depends_on:
-      - db
-
-  db:
-    image: postgres:14-alpine
-    volumes:
-      - db-data:/var/lib/postgresql/data
-    environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=postgres
-
-  pgadmin:
-    image: dpage/pgadmin4
-    environment:
-      - PGADMIN_DEFAULT_EMAIL=admin@admin.com
-      - PGADMIN_DEFAULT_PASSWORD=admin
-    ports:
-      - "5000:80"
-    depends_on:
-      - db
-
-volumes:
-  db-data:
+      - DATABASE_URL=postgresql://postgres:postgres@host.docker.internal:5432/doctors_care

@@ -1,18 +1,25 @@
+import os
 from contextvars import ContextVar
+from urllib.parse import urlparse
 
 from peewee import Model
 from playhouse.postgres_ext import PostgresqlExtDatabase
 
 db_context_var: ContextVar[PostgresqlExtDatabase] = ContextVar("db")
 
-DATABASE = "doctorscare"
+# Read DATABASE_URL from environment (docker-compose .env)
+DATABASE_URL = os.getenv("DATABASE_URL")
+if not DATABASE_URL:
+    raise RuntimeError("DATABASE_URL is not set")
+
+parsed = urlparse(DATABASE_URL)
 
 psql_db = PostgresqlExtDatabase(
-    DATABASE,
-    user="postgres",
-    password="postgres",
-    host="db",
-    port=5432,
+    parsed.path.lstrip("/"),          # doctors_care
+    user=parsed.username,
+    password=parsed.password,
+    host=parsed.hostname,
+    port=parsed.port or 5432,
     autorollback=True,
 )
 
